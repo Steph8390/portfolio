@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kale Steffy Christina — An Archive of Almost Everything</title>
+  <meta
+    name="description"
+    content="An Archive of Almost Everything · The Frequency of Stories — Editorial media, audio, film, radio, and digital storytelling portfolio of Kale Steffy Christina, Bengaluru."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Film & Paper Grain Overlay -->
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <!-- Custom Archival Crosshair Cursor (desktop pointer only) -->
+  <div class="archival-cursor" id="archivalCursor" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Minimal Floating Masthead Navigation -->
+  <header class="masthead" id="masthead">
+    <div class="masthead-inner">
+      <a href="#cover" class="masthead-brand" aria-label="Return to Cover">
+        <span class="brand-code">ARC / KSC</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-title">AN ARCHIVE OF ALMOST EVERYTHING</span>
+      </a>
+
+      <nav class="masthead-nav" aria-label="Primary Sections">
+        <a href="#archive" data-nav="archive">01 Archive</a>
+        <a href="#sound" data-nav="sound">02 Sound</a>
+        <a href="#frame" data-nav="frame">03 Frame</a>
+        <a href="#frequency" data-nav="frequency">04 On Air</a>
+        <a href="#joyrise" data-nav="joyrise">05 JoyRise</a>
+        <a href="#person" data-nav="person">06 Person</a>
+        <a href="#last-frame" data-nav="last-frame">07 Contact</a>
+      </nav>
+
+      <div class="masthead-right">
+        <span class="freq-readout" id="liveFreqReadout" aria-hidden="true">98.6 MHz · REC</span>
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle section index"
+          aria-expanded="false"
+        >
+          <span>INDEX</span>
+          <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-index" id="mobileIndex" hidden>
+      <a href="#cover">00 / Cover</a>
+      <a href="#archive">01 / The Archive</a>
+      <a href="#sound">02 / Sound is a Visual</a>
+      <a href="#frame">03 / Frame by Frame</a>
+      <a href="#frequency">04 / Stories on Air</a>
+      <a href="#joyrise">05 / JoyRise NGO</a>
+      <a href="#person">06 / The Person Behind</a>
+      <a href="#last-frame">07 / The Last Frame</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         1. THE OPENING — A COVER, NOT A LANDING PAGE
+         =================================================================== -->
+    <section class="cover-section" id="cover">
+      <div class="cover-meta-bar">
+        <span class="mono-label">AN ARCHIVE OF ALMOST EVERYTHING</span>
+        <span class="mono-label">THE FREQUENCY OF STORIES · ISSUE 04 / 2026</span>
+        <span class="mono-label">BENGALURU, INDIA · 12.97° N</span>
+      </div>
+
+      <div class="cover-stage">
+        <div class="cover-typography" data-parallax="0.06">
+          <div class="cover-stamp">
+            <span class="stamp-ring">CATALOGUE Nº 001–012</span>
+            <span class="stamp-note">From biotechnology lab to lens, tape &amp; frequency</span>
+          </div>
+
+          <h1 class="cover-title" aria-label="Kale Steffy Christina.">
+            <span class="title-line line-1">KALE</span>
+            <span class="title-line line-2"><em>STEFFY</em></span>
+            <span class="title-line line-3">CHRISTINA<span class="title-period">.</span></span>
+          </h1>
+
+          <div class="cover-discipline-bar">
+            <span>MEDIA</span>
+            <span class="slash">/</span>
+            <span>AUDIO</span>
+            <span class="slash">/</span>
+            <span>FILM</span>
+            <span class="slash">/</span>
+            <span>STORIES</span>
+          </div>
+        </div>
+
+        <aside class="cover-specimen" aria-label="Opening Editorial Note & Waveform">
+          <div class="specimen-tag">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span class="mono-label">FIELD RECORDING · LIVE SIGNAL</span>
+          </div>
+
+          <p class="cover-intro">
+            “Exploring stories through sound, images and everything in between.”
+          </p>
+
+          <p class="cover-subnote">
+            An evolving editorial archive connecting audio documentaries, student cinema, campus radio, design thinking, and documentary memory.
+          </p>
+
+          <!-- Live Interactive Audio Waveform -->
+          <div class="cover-waveform-wrap" id="coverWaveformWrap">
+            <canvas id="coverWaveform" width="520" height="110" aria-label="Interactive sound wave visual"></canvas>
+            <div class="waveform-caption">
+              <span class="mono-label">CH-01 / ANALOGUE SIGNAL</span>
+              <span class="mono-label" id="waveformHz">44.1 kHz · 24-BIT</span>
+            </div>
+          </div>
+
+          <div class="cover-actions">
+            <a href="#archive" class="editorial-link-btn">
+              <span>ENTER THE ARCHIVE</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#last-frame" class="editorial-ghost-link">CONTACT &amp; COLLABORATE ↗</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 35mm Film Strip Perforated Ticker -->
+      <div class="film-strip-band" aria-hidden="true">
+        <div class="sprockets"></div>
+        <div class="film-strip-track">
+          <span>01 — SOUND</span><span>✦</span>
+          <span>FOR THE LOVE OF MUSIC</span><span>✦</span>
+          <span>02 — FRAME</span><span>✦</span>
+          <span>CTRL + Z</span><span>✦</span>
+          <span>KAAFI HAI NA</span><span>✦</span>
+          <span>03 — FREQUENCY</span><span>✦</span>
+          <span>4C RADIO · BENGALURU'S VINYL REVIVAL</span><span>✦</span>
+          <span>04 — DIGITAL STORIES</span><span>✦</span>
+          <span>JOYRISE NGO</span><span>✦</span>
+          <span>01 — SOUND</span><span>✦</span>
+          <span>FOR THE LOVE OF MUSIC</span><span>✦</span>
+          <span>02 — FRAME</span><span>✦</span>
+          <span>CTRL + Z</span><span>✦</span>
+          <span>KAAFI HAI NA</span><span>✦</span>
+          <span>03 — FREQUENCY</span><span>✦</span>
+          <span>4C RADIO · BENGALURU'S VINYL REVIVAL</span><span>✦</span>
+          <span>04 — DIGITAL STORIES</span><span>✦</span>
+          <span>JOYRISE NGO</span><span>✦</span>
+        </div>
+        <div class="sprockets"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. THE ARCHIVE — MY WORK (CENTREPIECE)
+         =================================================================== -->
+    <section class="archive-section" id="archive">
+      <div class="section-shell">
+        <header class="editorial-header reveal">
+          <div class="header-left">
+            <span class="section-index">02 / CENTREPIECE EXHIBITION</span>
+            <h2 class="section-display">
+              The <em>Archive</em>
+            </h2>
+          </div>
+          <div class="header-right">
+            <p class="editorial-lead">
+              Every medium leaves a different trace—contact sheets, tape labels, broadcast dispatches, and field reels. Select a discipline below or open any specimen for its full dossier.
+            </p>
+            <span class="handwritten-note">↳ Click any plate to open its full production dossier</span>
+          </div>
+        </header>
+
+        <!-- Category Index Filter -->
+        <div class="archive-controls reveal">
+          <div class="category-tabs" role="tablist" aria-label="Filter archive by medium">
+            <button class="cat-tab is-active" data-category="all" type="button" role="tab" aria-selected="true">
+              <span class="tab-num">ALL</span>
+              <span class="tab-name">Complete Index (12)</span>
+            </button>
+            <button class="cat-tab" data-category="sound" type="button" role="tab" aria-selected="false">
+              <span class="tab-num">01</span>
+              <span class="tab-name">SOUND</span>
+            </button>
+            <button class="cat-tab" data-category="frame" type="button" role="tab" aria-selected="false">
+              <span class="tab-num">02</span>
+              <span class="tab-name">FRAME</span>
+            </button>
+            <button class="cat-tab" data-category="frequency" type="button" role="tab" aria-selected="false">
+              <span class="tab-num">03</span>
+              <span class="tab-name">FREQUENCY</span>
+            </button>
+            <button class="cat-tab" data-category="digital" type="button" role="tab" aria-selected="false">
+              <span class="tab-num">04</span>
+              <span class="tab-name">DIGITAL STORIES</span>
+            </button>
+          </div>
+
+          <div class="strip-nav-controls">
+            <button class="strip-btn" id="archiveScrollPrev" type="button" aria-label="Scroll archive left">←</button>
+            <span class="mono-label" id="archiveCounter">01 — 12</span>
+            <button class="strip-btn" id="archiveScrollNext" type="button" aria-label="Scroll archive right">→</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Scrolling Contact-Sheet & Overlapping Editorial Collection -->
+        <div class="archive-rail-wrap">
+          <div class="archive-rail" id="archiveRail" tabindex="0" aria-label="Horizontally scrollable project archive">
+            <!-- Populated dynamically by script.js from ARCHIVE_DATA.projects -->
+          </div>
+        </div>
+
+        <!-- Asymmetrical Contact Sheet Ledger (Quick Index Table) -->
+        <div class="contact-ledger reveal">
+          <div class="ledger-head">
+            <span class="mono-label">CATALOGUE LEDGER</span>
+            <span class="mono-label">FORMAT &amp; ROLE</span>
+            <span class="mono-label">MEDIUM</span>
+            <span class="mono-label">DOSSIER</span>
+          </div>
+          <div class="ledger-rows" id="ledgerRows">
+            <!-- Populated dynamically from ARCHIVE_DATA.projects -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. SOUND IS A VISUAL
+         =================================================================== -->
+    <section class="sound-section" id="sound">
+      <div class="section-shell">
+        <header class="editorial-header reveal">
+          <div class="header-left">
+            <span class="section-index">03 / SONIC ARCHITECTURE</span>
+            <h2 class="section-display">
+              Sound is a <em>Visual</em>
+            </h2>
+          </div>
+          <div class="header-right">
+            <p class="editorial-lead">
+              Recording rooms, vinyl centre labels, cassette J-cards, and multi-track timelines. Where dialogue, foley, and music share a single frame.
+            </p>
+          </div>
+        </header>
+
+        <div class="sound-studio-grid">
+          <!-- Interactive Vinyl & Multi-track Timeline Deck -->
+          <div class="vinyl-console reveal" id="vinylConsole">
+            <div class="console-top">
+              <span class="mono-label">ANALOGUE DECK · 33⅓ RPM</span>
+              <button class="console-spin-btn" id="toggleTurntableBtn" type="button" aria-pressed="true">
+                <span class="spin-indicator"></span>
+                <span id="turntableStatus">SPINNING</span>
+              </button>
+            </div>
+
+            <div class="turntable-stage">
+              <div class="vinyl-platter is-spinning" id="vinylPlatter">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-center-label">
+                  <span class="label-cat" id="vinylCatLabel">ARC-01 · 4C RADIO</span>
+                  <strong class="label-title" id="vinylTrackTitle">For the Love of Music</strong>
+                  <span class="label-role" id="vinylTrackRole">Sound Designer &amp; Audio Editor</span>
+                  <span class="spindle-hole" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="tonearm" id="tonearm" aria-hidden="true"></div>
+            </div>
+
+            <!-- Adobe Audition Inspired Multi-track Timeline -->
+            <div class="multitrack-timeline" aria-label="Interactive audio timeline">
+              <div class="track-lane">
+                <span class="track-name">TRK 01 · DIALOGUE</span>
+                <div class="track-bars" data-track="1"></div>
+              </div>
+              <div class="track-lane">
+                <span class="track-name">TRK 02 · AMBIENCE</span>
+                <div class="track-bars" data-track="2"></div>
+              </div>
+              <div class="track-lane">
+                <span class="track-name">TRK 03 · SCORE / MIX</span>
+                <div class="track-bars" data-track="3"></div>
+              </div>
+              <div class="timeline-footer">
+                <span class="mono-label" id="activeSoundNote">Analogue listening rooms, vinyl grooves &amp; human memory.</span>
+                <div class="timeline-actions">
+                  <button class="editorial-mini-btn is-muted" id="loadDeckEmbedBtn" type="button">PREVIEW ON DECK ▶</button>
+                  <button class="editorial-mini-btn" id="openActiveSoundDossier" type="button">OPEN DOSSIER ↗</button>
+                </div>
+              </div>
+              <div class="deck-embed-slot" id="deckEmbedSlot" hidden></div>
+            </div>
+          </div>
+
+          <!-- 5 Featured Sound Works -->
+          <div class="sound-catalogue reveal" id="soundCatalogue">
+            <!-- Populated dynamically with:
+                 For the Love of Music, Estranged, All I Ask For,
+                 Would You Run Up That Hill?, Kaafi Hai Na -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. FRAME BY FRAME
+         =================================================================== -->
+    <section class="frame-section" id="frame">
+      <div class="section-shell">
+        <header class="editorial-header editorial-header-light reveal">
+          <div class="header-left">
+            <span class="section-index">04 / DIRECTOR’S VISUAL NOTEBOOK</span>
+            <h2 class="section-display">
+              Frame <em>by</em> Frame
+            </h2>
+          </div>
+          <div class="header-right">
+            <p class="editorial-lead">
+              Working behind the lens, directing on-set rhythm, and shaping visual cadence—from widescreen short cinema to vertical 9:16 social reels.
+            </p>
+            <div class="ratio-filter" role="group" aria-label="Inspect aspect ratio">
+              <button class="ratio-btn is-active" data-ratio="all" type="button">ALL RATIOS</button>
+              <button class="ratio-btn" data-ratio="16:9" type="button">16:9</button>
+              <button class="ratio-btn" data-ratio="2.39:1" type="button">2.39:1</button>
+              <button class="ratio-btn" data-ratio="9:16" type="button">9:16 REEL</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- 35mm Film Notebook Showcase: CTRL + Z, Kaafi Hai Na, STOA -->
+        <div class="frame-notebook-grid" id="frameNotebook">
+          <!-- Populated dynamically from ARCHIVE_DATA.projects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. STORIES ON AIR — RADIO & JOURNALISM ARCHIVE
+         =================================================================== -->
+    <section class="frequency-section" id="frequency">
+      <div class="section-shell">
+        <header class="editorial-header reveal">
+          <div class="header-left">
+            <span class="section-index">05 / BROADCAST &amp; PRINT DISPATCH</span>
+            <h2 class="section-display">
+              Stories <em>on Air</em>
+            </h2>
+          </div>
+          <div class="header-right">
+            <p class="editorial-lead">
+              Student Reporter &amp; Host at <strong>4C Radio</strong> (CHRIST University, Bengaluru) — covering campus voices, press freedom, cultural shifts, and conversations including Prof. G. N. Devy and PCNI 2026 featuring P. Sainath.
+            </p>
+          </div>
+        </header>
+
+        <!-- Interactive Radio Frequency Tuning Scale -->
+        <div class="radio-tuner reveal" aria-label="Interactive FM Radio Tuning Scale">
+          <div class="tuner-top">
+            <div class="tuner-station">
+              <span class="mono-label">TUNED FREQUENCY</span>
+              <strong class="tuner-mhz" id="tunerMhz">89.4 MHz</strong>
+            </div>
+            <div class="tuner-active-title">
+              <span class="mono-label" id="tunerTag">RADIO / PODCAST | 4C RADIO</span>
+              <strong id="tunerTitle">Campus Calling (1)</strong>
+            </div>
+            <button class="editorial-mini-btn" id="tunerListenBtn" type="button">TUNE &amp; PLAY ↗</button>
+          </div>
+
+          <div class="tuner-scale-wrap">
+            <input
+              type="range"
+              id="freqSlider"
+              class="freq-slider"
+              min="88"
+              max="108"
+              step="0.2"
+              value="89.4"
+              aria-label="Tune radio frequency in MHz"
+            />
+            <div class="tuner-ticks" aria-hidden="true">
+              <span>88</span><span>90</span><span>92</span><span>94</span><span>96</span>
+              <span>98</span><span>100</span><span>102</span><span>104</span><span>106</span><span>108 MHz</span>
+            </div>
+            <div class="tuner-presets">
+              <button class="preset-btn is-active" data-freq="89.4" data-project-id="campus-calling-1" type="button">89.4 · Campus Calling (1)</button>
+              <button class="preset-btn" data-freq="93.2" data-project-id="campus-calling-2" type="button">93.2 · Year-End Special</button>
+              <button class="preset-btn" data-freq="98.6" data-project-id="whats-behind-the-story" type="button">98.6 · What's Behind the Story</button>
+              <button class="preset-btn" data-freq="104.8" data-project-id="bengalurus-vinyl-revival" type="button">104.8 · Vinyl Revival</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Newspaper Broadsheet Columns for the 4 Featured Stories -->
+        <div class="broadsheet-grid reveal" id="broadsheetGrid">
+          <!-- Populated dynamically with the 4 core Radio & Journalism works -->
+        </div>
+
+        <!-- Additional 4C Radio Broadcasts & Reporting Highlights -->
+        <div class="dispatch-drawer reveal">
+          <div class="dispatch-header">
+            <div>
+              <span class="mono-label">EXTENDED 4C RADIO LOG &amp; FIELD REPORTING</span>
+              <h3 class="dispatch-heading">More Broadcasts &amp; Press Coverage</h3>
+            </div>
+            <div class="reporting-badges">
+              <span>Interviewed Prof. G. N. Devy</span>
+              <span>Covered PCNI 2026 (P. Sainath)</span>
+              <span>Ejipura Times Contributor</span>
+            </div>
+          </div>
+          <div class="additional-broadcasts" id="additionalBroadcasts">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. BEHIND THE CONTENT — JOYRISE NGO CASE STUDY
+         =================================================================== -->
+    <section class="joyrise-section" id="joyrise">
+      <div class="section-shell">
+        <header class="editorial-header reveal">
+          <div class="header-left">
+            <span class="section-index">06 / DIGITAL STORIES · CASE STUDY</span>
+            <h2 class="section-display">
+              Behind the <em>Content</em>
+            </h2>
+          </div>
+          <div class="header-right">
+            <div class="case-meta-strip">
+              <span><strong>JOYRISE NGO</strong> · AHMEDNAGAR, INDIA</span>
+              <span>MEDIA INTERN · APRIL 2026 – PRESENT</span>
+            </div>
+            <p class="editorial-lead">
+              An Instagram-inspired yet editorially structured gallery of social campaigns, event posters, reels, and institutional documentation—bringing order and voice to grassroots storytelling.
+            </p>
+          </div>
+        </header>
+
+        <div class="joyrise-toolbar reveal">
+          <div class="jr-filters" role="tablist" aria-label="Filter JoyRise deliverables">
+            <button class="jr-filter is-active" data-jr="all" type="button">ALL FORMATS (04)</button>
+            <button class="jr-filter" data-jr="carousels" type="button">CAROUSELS</button>
+            <button class="jr-filter" data-jr="posters" type="button">POSTERS</button>
+            <button class="jr-filter" data-jr="reels" type="button">REELS</button>
+            <button class="jr-filter" data-jr="documentation" type="button">DOCUMENTATION</button>
+          </div>
+          <button class="editorial-mini-btn" data-open-project="joyrise-ngo" type="button">FULL CASE DOSSIER ↗</button>
+        </div>
+
+        <div class="joyrise-gallery reveal" id="joyriseGallery">
+          <!-- Populated dynamically from ARCHIVE_DATA.joyrisePlates -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. THE PERSON BEHIND THE WORK
+         =================================================================== -->
+    <section class="person-section" id="person">
+      <div class="section-shell">
+        <header class="person-hero reveal">
+          <span class="section-index">07 / PROFILE &amp; FIELD INDEX</span>
+          <h2 class="person-statement">
+            From <em>Biotechnology</em><br />
+            to Visual &amp; Sonic <em>Storytelling.</em>
+          </h2>
+          <p class="person-bio">
+            I am a Media and Communication postgraduate student at CHRIST (Deemed to be University), specialising in Design Thinking and Content Strategy. With an undergraduate foundation in Biotechnology, I bring research rigour, observation, and adaptability to audio production, filmmaking, campus reporting, documentation, and digital content creation.
+          </p>
+        </header>
+
+        <div class="person-ledger-grid reveal">
+          <!-- Column 1: Education -->
+          <article class="ledger-block">
+            <span class="block-kicker">A / EDUCATION</span>
+            <div class="ledger-entry">
+              <span class="entry-date">2025 – 2027 (EXPECTED)</span>
+              <h3>Master of Arts — Media and Communication Studies</h3>
+              <p class="entry-org">CHRIST (Deemed to be University), Bengaluru</p>
+              <p class="entry-note">Specialisation: Design Thinking and Content Strategy</p>
+            </div>
+            <div class="ledger-entry">
+              <span class="entry-date">2022 – 2025 · CGPA: 8.65</span>
+              <h3>Bachelor of Science — Biotechnology</h3>
+              <p class="entry-org">Savitribai Phule Pune University</p>
+              <p class="entry-note">Research discipline and analytical thinking applied across narrative production.</p>
+            </div>
+          </article>
+
+          <!-- Column 2: Experience & Leadership -->
+          <article class="ledger-block">
+            <span class="block-kicker">B / EXPERIENCE &amp; LEADERSHIP</span>
+            <div class="ledger-entry">
+              <span class="entry-date">APRIL 2026 – PRESENT</span>
+              <h3>Media Intern — JoyRise NGO</h3>
+              <p class="entry-org">Ahmednagar, India</p>
+              <p class="entry-note">Social media creatives, event posters, reels, event coordination &amp; documentation.</p>
+            </div>
+            <div class="ledger-entry">
+              <span class="entry-date">JULY 2025 – PRESENT</span>
+              <h3>Student Reporter — 4C Radio</h3>
+              <p class="entry-org">CHRIST (Deemed to be University), Bengaluru</p>
+              <p class="entry-note">Campus stories, interviews (Prof. G. N. Devy, PCNI 2026 with P. Sainath), radio &amp; podcasts.</p>
+            </div>
+            <div class="ledger-entry">
+              <span class="entry-date">NOV 2025 – MAR 2026</span>
+              <h3>Student Media Intern — Centre for Peace Praxis</h3>
+              <p class="entry-org">CHRIST (Deemed to be University), Bengaluru</p>
+              <p class="entry-note">Workshop photography, field visit documentation, NAAC reports &amp; coordination.</p>
+            </div>
+            <div class="ledger-entry">
+              <span class="entry-date">2026 · EDITORIAL LEADERSHIP</span>
+              <h3>Head of Documentation Team &amp; Newsletter Editor</h3>
+              <p class="entry-org">Media Meet 2026 · CHRIST (Deemed to be University)</p>
+              <p class="entry-note">Theme: “INDIGITAL: Reimagining Indigenous Communication Systems in the Digital Age.”</p>
+            </div>
+          </article>
+
+          <!-- Column 3: Craft, Tools & Community -->
+          <article class="ledger-block">
+            <span class="block-kicker">C / CRAFT, TOOLS &amp; COMMUNITY</span>
+            <div class="ledger-entry">
+              <span class="entry-date">AUDIO &amp; FILM PRODUCTION</span>
+              <p class="entry-tags">Audio Editing · Sound Design · Video Editing · Camera Operation · Director of Photography · Assistant Direction · Script Writing · Podcast Production · Reel Direction</p>
+            </div>
+            <div class="ledger-entry">
+              <span class="entry-date">MEDIA, CONTENT &amp; LEADERSHIP</span>
+              <p class="entry-tags">Research &amp; Reporting · Interviewing · Content Writing · Copywriting · Social Media Management · Documentation · Content Strategy · Event Coordination · Creative Ideation</p>
+            </div>
+            <div class="ledger-entry">
+              <span class="entry-date">SOFTWARE &amp; TOOLS</span>
+              <p class="entry-tags">Adobe Audition · Adobe Premiere Pro · Adobe InDesign · CapCut · Canva · Figma (Basic) · Microsoft Excel</p>
+            </div>
+            <div class="ledger-entry">
+              <span class="entry-date">COMMUNITY &amp; CAMPUS</span>
+              <p class="entry-note">
+                <strong>Makkala Jeevodaya Orphanage</strong> (Guitar mentor) · <strong>News Rumble</strong> (NewsLaundry / The News Minute) · <strong>NICE Samanway</strong> · Media Hub · Book Club · Indian Music Ensemble · SWO Literature Committee · CHRIST Kho Kho Team · CHRIST University Choir.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. THE LAST FRAME
+         =================================================================== -->
+    <footer class="last-frame" id="last-frame">
+      <div class="section-shell last-frame-inner">
+        <div class="reel-end-bar">
+          <span class="mono-label">REEL END · FIN</span>
+          <span class="mono-label">THE FREQUENCY OF STORIES</span>
+          <span class="mono-label">KALE STEFFY CHRISTINA</span>
+        </div>
+
+        <blockquote class="closing-statement reveal">
+          “EVERY STORY HAS A MEDIUM.<br />
+          <em>I LIKE EXPLORING THEM ALL.</em>”
+        </blockquote>
+
+        <div class="closing-grid reveal">
+          <div class="closing-col">
+            <span class="mono-label">DIRECT CONTACT</span>
+            <a href="mailto:steffychristina8390@gmail.com" class="closing-email">
+              steffychristina8390@gmail.com
+            </a>
+            <div class="closing-actions">
+              <a href="mailto:steffychristina8390@gmail.com" class="editorial-light-btn">SEND AN EMAIL ↗</a>
+              <button class="editorial-outline-btn" id="copyEmailBtn" type="button" data-email="steffychristina8390@gmail.com">COPY ADDRESS</button>
+            </div>
+          </div>
+
+          <div class="closing-col">
+            <span class="mono-label">BASE &amp; AVAILABILITY</span>
+            <p class="closing-location">Bengaluru, India</p>
+            <p class="closing-note">Open to audio production, filmmaking, editorial, podcasting, and content strategy collaborations.</p>
+          </div>
+
+          <div class="closing-col">
+            <span class="mono-label">ARCHIVE &amp; LINKS</span>
+            <a href="https://in.linkedin.com/in/kale-steffy-christina-46788938b" target="_blank" rel="noopener noreferrer" class="closing-link">
+              LinkedIn Profile ↗
+            </a>
+            <a href="#cover" class="closing-link">Back to Cover ↑</a>
+          </div>
+        </div>
+
+        <div class="colophon">
+          <span>© 2026 Kale Steffy Christina</span>
+          <span>Media · Audio · Film · Stories</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       IMMERSIVE PROJECT DOSSIER VIEW
+       ===================================================================== -->
+  <div
+    class="dossier-overlay"
+    id="dossierOverlay"
+    hidden
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dossierTitle"
+  >
+    <div class="dossier-sheet">
+      <div class="dossier-topbar">
+        <div class="dossier-breadcrumb">
+          <span class="mono-label" id="dossierCode">ARC-01</span>
+          <span class="mono-label">/</span>
+          <span class="mono-label" id="dossierCategory">01 — SOUND</span>
+        </div>
+        <div class="dossier-nav-btns">
+          <button class="dossier-nav-btn" id="dossierPrevBtn" type="button">← PREV</button>
+          <button class="dossier-nav-btn" id="dossierNextBtn" type="button">NEXT →</button>
+          <button class="dossier-close-btn" id="dossierCloseBtn" type="button" aria-label="Close project dossier">CLOSE ✕</button>
+        </div>
+      </div>
+
+      <div class="dossier-body">
+        <div class="dossier-media-stage" id="dossierMediaStage">
+          <!-- Real YouTube player, Spotify embed, or editorial specimen plate -->
+        </div>
+
+        <div class="dossier-content">
+          <span class="dossier-format" id="dossierFormat">FORMAT</span>
+          <h2 class="dossier-title" id="dossierTitle">Project Title</h2>
+          <p class="dossier-annotation" id="dossierAnnotation">Annotation</p>
+          <p class="dossier-summary" id="dossierSummary">Summary</p>
+
+          <div class="dossier-meta-grid">
+            <div>
+              <span class="mono-label">ROLE &amp; CREDIT</span>
+              <p id="dossierRole">Role</p>
+            </div>
+            <div>
+              <span class="mono-label">YEAR / CYCLE</span>
+              <p id="dossierYear">2026</p>
+            </div>
+          </div>
+
+          <div class="dossier-contributions">
+            <span class="mono-label">MY CONTRIBUTION</span>
+            <ul id="dossierContributionList"></ul>
+          </div>
+
+          <div class="dossier-tools">
+            <span class="mono-label">CRAFT &amp; TOOLS</span>
+            <div class="tool-chips" id="dossierToolChips"></div>
+          </div>
+
+          <div class="dossier-external" id="dossierExternalActions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Status -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
